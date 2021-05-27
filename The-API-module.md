@@ -19,7 +19,7 @@ dependencies {
 ```
 
 
-# Including the API (Maven)
+### Including the API (Maven)
 
 ```xml
 <repositories>
