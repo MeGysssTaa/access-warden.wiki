@@ -1,6 +1,6 @@
 # Code Generation in Access Warden
 
-Contrary to **[Lombok](https://projectlombok.org/)** that works as an [annotation processor](https://docs.oracle.com/javase/8/docs/api/javax/annotation/processing/Processor.html) and is based on a *bug* in the Java compiler that lets it modify the existing [AST (abstract syntax tree)](https://en.wikipedia.org/wiki/Abstract_syntax_tree) of your code *before* actual compilation (conversion of `.java` source to `.class` [bytecode](https://en.wikipedia.org/wiki/Java_bytecode)), **Access Warden** does *not* interfere with the compilation phase of your application. Instead, it uses [ASM](https://asm.ow2.io/) to *modify* the *existing*, already *compiled* [JVM bytecode](https://en.wikipedia.org/wiki/Java_bytecode).
+Contrary to **[Lombok](https://projectlombok.org/)** that works as an [annotation processor](https://docs.oracle.com/javase/8/docs/api/javax/annotation/processing/Processor.html) and is based on a *bug* in the Java compiler that lets it modify the existing [AST (abstract syntax tree)](https://en.wikipedia.org/wiki/Abstract_syntax_tree) of your code *before* actual compilation (conversion of `.java` source to `.class` bytecode), **Access Warden** does *not* interfere with the compilation phase of your application. Instead, it uses [ASM](https://asm.ow2.io/) to *modify* the *existing*, already *compiled* [JVM (Java Virtual Machine) bytecode](https://en.wikipedia.org/wiki/Java_bytecode).
 
 
 # Workflow Explained
