@@ -12,7 +12,10 @@ This module is a simple Gradle plugin that wraps the **[Core module](https://git
 ```groovy
 buildscript {
     repositories {
-        // todo
+        maven {
+            name 'Public Reflex Repository'
+            url 'https://archiva.reflex.rip/repository/public/'
+        }
     }
 
     dependencies {
@@ -33,7 +36,7 @@ jar.finalizedBy accessWardenGradle
 
 **That's it!** You can now just build your application, and **Access Warden** will do all the magic automatically.
 
-Don't forget to include the **[API module](https://github.com/MeGysssTaa/access-warden/wiki/The-API-module)** in *`implementation`* (runtime) dependencies, though — everything in **Access Warden** is based on its API module.
+Don't forget to include the **[API module](https://github.com/MeGysssTaa/access-warden/wiki/The-API-module)** in *`implementation`* (runtime) dependencies, though — everything in **Access Warden** is based on its API module. [See this page for details on including the **API module** in your project.](https://github.com/MeGysssTaa/access-warden/wiki/The-API-module)
 
 
 ### Build File Deduction
