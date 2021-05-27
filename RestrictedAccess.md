@@ -82,7 +82,7 @@ Defines the list of allowed most recent callers for the method if the `prohibitA
 @RestrictedAccess (
         permittedSources = "my.app.LegitimateFooCaller#callFoo" // only this source will be allowed to call `foo()`
 )
-public static void foo() {
+private static void foo() {
     ...
 }
 ```
