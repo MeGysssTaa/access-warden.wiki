@@ -38,5 +38,5 @@ if (filteredFrame != null) {
 }
 ```
 
-There are other useful methods in the **API** module as well.
+There are other useful methods in the **API** module as well. But, again, *only use them in you really cannot rely on standard, built-in features of **Access Warden** for some reason*.
 
