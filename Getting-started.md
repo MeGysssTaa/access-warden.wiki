@@ -40,5 +40,12 @@ Now, whenever anybody (including you!) will attempt to invoke this `superSecretM
 Let's get to *practice!* The last step is to set up your environment to make **Access Warden** run the necessary transformations, so that the above `@RestrictedAccess` annotation is converted into so-called *checker code* (that analyzes the current call stack and environment and decides whether to allow the method call to pass or not). How exactly you're going to do this depends on whether you are *using Gradle* as your project build tool *or not*.
 
 
+### Step 3.1 — With Gradle
 
+Follow the instructions on [this wiki page](https://github.com/MeGysssTaa/access-warden/wiki/The-Gradle-module) to make Gradle apply all the necessary **Access Warden** transformations to your final build JAR automatically. If you're using Gradle, you're lucky since you only do these things *once* — then you will be just building your project as if you didn't use **Access Warden** at all — the Gradle plugin will be doing all the magic automatically!
+
+
+### Step 3.2 — Without Gradle
+
+If you are not using Gradle, *and are not even planning to*, you'll have to [manually run the **Core module** as a standalone application](https://github.com/MeGysssTaa/access-warden/wiki/The-Core-module#as-a-standalone-application) each time *after* you build your application (no matter how you built it — with Maven, Ant, or maybe by manually compiling and assembling all the classes) in order to transform the magic of **Access Warden** like `@RestrictedAccess` annotations into actual *checker code*.
 
