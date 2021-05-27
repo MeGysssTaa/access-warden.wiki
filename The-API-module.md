@@ -14,10 +14,11 @@ The latter is used internally by other **Access Warden** modules and is used at 
 FilteredContext ctx;
 
 try {
+    // Options are specified as a 32-bit bitfield. Use bitwise OR ("|") to combine them.
     int options = ContextResolution.Options.FILTER_REFLECTION_FRAMES |
                   ContextResolution.Options.FILTER_NATIVE_FRAMES     ;
 
-    ctx = ContextResolution.resolve(ContextResolution.Options.);
+    ctx = ContextResolution.resolve(options);
 } catch (UnexpectedSetupException ex) {
     // Current filtered call stack is too small, or something else is invalid.
     // Print exception with ex.printStackTrace() or rethrow it for details.
