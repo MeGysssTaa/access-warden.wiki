@@ -4,6 +4,7 @@ First of all, please try to take a look at the **[Demo module](https://github.co
 
 
 
+
 # Including in Your Project
 
 ## Step 1
@@ -48,4 +49,19 @@ Follow the instructions on [this wiki page](https://github.com/MeGysssTaa/access
 ### Step 3.2 — Without Gradle
 
 If you are not using Gradle, *and are not even planning to*, you'll have to [manually run the **Core module** as a standalone application](https://github.com/MeGysssTaa/access-warden/wiki/The-Core-module#as-a-standalone-application) each time *after* you build your application (no matter how you built it — with Maven, Ant, or maybe by manually compiling and assembling all the classes) in order to transform the magic of **Access Warden** like `@RestrictedAccess` annotations into actual *checker code*.
+
+I'll still recommend you to [use **Gradle**](https://gradle.org/) though — it doesn't take so long to learn the basics, and it's really cool!
+
+
+
+
+# Questions? Problems?
+
+Just [open an issue](https://github.com/MeGysssTaa/access-warden/issues)! I'll try to help as soon as possible.
+
+
+
+# What's Next
+
+After getting the basic setup to work, make sure to check *the rest of the wiki* for more advanced options and tricks to take full advantage of **Access Warden**. It will only take some time to get used to it — and after that, you won't even remember you're using this project!
 
