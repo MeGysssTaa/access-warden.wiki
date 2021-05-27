@@ -17,4 +17,10 @@ This is what the workflow of **[Access Warden Core](https://github.com/MeGysssTa
     2. Attempt to form a `RestrictedAccess.Configuration` object based on the annotation parameters.
     3. If an `UnexpectedSetupException` is caught, it is logged, and the method is not transformed (continue to **step 5**). Otherwise (if the configuration seems to be valid), proceed to **step 5.iv**.
     4. Delete the annotation from the method (if the `preserveAnnotation` parameter is set to `false`). 
-    5. f
+    5. Generate a new method with a random name in the *checker class*, with access flags `public`, `static`, and `synthetic` (to outline the fact the method is generated and should never be manually called). We'll refer to this method as to *checker method*.
+    6. Generate bytecode instructions in the *checker method* that will resolve the current context at runtime, remove the *checker class* from this context, and check if the context matches the `RestrictedAccess.Configuration` object created earlier from the annotation parameters.
+    7. Insert bytecode instructions in the *beginning* of the currently analyzed method that will call the *checker method*. That is, now, whenever this (analyzed) method will be invoked, the special *checker method* dedicated to this particular method located in the *checker class* will be called to check if the current call stack and environment are valid (otherwise a `java.lang.SecurityException` will be thrown).
+    8. Continue to the next method (**step 5**), if there are still any, or to the next class (**step 4**), if there are still any, or to **step 6** otherwise.
+6. Insert the generated *checker class* with all the generated special *checker methods* in the input JAR.
+7. Replace all changed classes (classes with at least one transformed method) in the input JAR (delete old `.class` files, insert new `.class` files).
+8. Save the updated input JAR.
