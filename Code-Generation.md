@@ -24,3 +24,4 @@ This is what the workflow of **[Access Warden Core](https://github.com/MeGysssTa
 6. Insert the generated *checker class* with all the generated special *checker methods* in the input JAR.
 7. Replace all changed classes (classes with at least one transformed method) in the input JAR (delete old `.class` files, insert new `.class` files).
 8. Save the updated input JAR.
+9. Now the build JAR you provided that previously contained "hint" to **Access Warden** (annotations and other stuff) is working and runnable. And it is now *protected against arbitrary unwanted access to critical parts.*
