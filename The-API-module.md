@@ -2,6 +2,48 @@
 
 ### `me.darksidecode.accesswarden.api`
 
+
+### Including the API (Gradle)
+
+```groovy
+repositories {
+    maven {
+        name 'Public Reflex Repository'
+        url 'https://archiva.reflex.rip/repository/public/'
+    }
+}
+
+dependencies {
+    implementation group: 'me.darksidecode.accesswarden.api', name: 'access-warden-api', version: '1'
+}
+```
+
+
+# Including the API (Maven)
+
+```xml
+<repositories>
+    <repository>
+        <id>reflex.public</id>
+        <name>Public Reflex Repository</name>
+        <url>https://archiva.reflex.rip/repository/public/</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>me.darksidecode.accesswarden.api</groupId>
+        <artifactId>access-warden-api</artifactId>
+        <version>1</version>
+    </dependency>
+</dependencies>
+```
+
+
+
+### Capabilities of the API
+
+
 This module contains two types of objects: high-level *annotations* (such as [**`@RestrictedAccess`**](https://github.com/MeGysssTaa/access-warden/wiki/RestrictedAccess)) and low-level *call stack and environment inspection facilities*.
 
 
