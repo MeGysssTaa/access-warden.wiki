@@ -89,3 +89,21 @@ private static void foo() {
 
 
 If `prohibitArbitraryInvocation` is `false`, the configuration will be treated as *contradictory*.
+
+
+
+
+### `prohibitedSources` (default: `{}`)
+
+Defines the list of sources that are explicitly not allowed to call this method. If `prohibitArbitraryInvocation` is `true`, and the caller of the method  is both in the `permittedSources` *and* in `prohibitedSources` lists, the call will be suspended. That is, the "is caller prohibited" check is performed *after* the "is caller permitted" check.
+
+**Example:**
+
+```java
+@RestrictedAccess (
+        prohibitedSources = "thirdparty.app.IllegalClass#callFoo" // this source will be explicitly forbidden from calling `foo()`
+)
+private static void foo() {
+    ...
+}
+```
