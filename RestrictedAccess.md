@@ -14,6 +14,17 @@ If some parts of the configuration are invalid or *contradictory* to each other,
 
 
 
+# Sources format
+
+When we say "source", we mean "fully qualified class name + symbol '#' + method name". That is, sources are defined like `com.mycompany.myapp.MyApplication#foo`. Glob wildcards (`?` for *exactly one* **any** character and `*` for *any number* of **any** characters (including zero characters)) are also supported. That is, `com.mycompany.*.foo?` will match any method that starts with `foo` and has exactly one character after the "food" word of any class located inside package `com.mycompany` or its subpackages. For example, it *will* match `com.mycompany.abc.xyz.Qwe#foo5`.
+
+
+
+
+
+
+
+
 # Parameters
 
 
