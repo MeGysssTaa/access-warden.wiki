@@ -1,1 +1,44 @@
-> *See other pages of the Wiki for now. They contain pretty much **all** of the information required to get started. A simple, step-by-step tutorial will be posted here somewhen later.*
+# Understanding the Demo
+
+First of all, please try to take a look at the **[Demo module](https://github.com/MeGysssTaa/access-warden/wiki/The-Demo-module)**. Look at the Java code. Look at the Gradle build script (`build.gradle`). Run the code and ready quickly through the output. This should give you some very basic understanding of how **Access Warden** works, about its intentions, and its capabilities.
+
+
+
+# Including in Your Project
+
+## Step 1
+
+Now let's enhance some of *your* existing projects with **Access Warden**. The first step is to [add the **API module**](https://github.com/MeGysssTaa/access-warden/wiki/The-API-module) to your project's *runtime* dependencies. (Yes, **Access Warden API** *must* be compiled and present along with your project at runtime!).
+
+
+## Step 2
+
+The second step is to actually make use of the **Access Warden** capabilities. For example, let's suppose you have a class `my.proj.MyClass` with this method:
+
+```java
+private static void superSecretMethod() {
+    ...
+}
+```
+
+In order to protect this method from being called using any reflection, at first, let's just *prohibit all reflection frames* to be present in the call stack upon reaching this method:
+
+```java
+@RestrictedAccess (
+        prohibitReflections = true
+)
+private static void superSecretMethod() {
+    ...
+}
+```
+
+Now, whenever anybody (including you!) will attempt to invoke this `superSecretMethod()` using Java reflections API, a `java.lang.SecurityException` will be thrown, and your code inside the method will not be executed. But it's all currently *"theoretically"*. 
+
+
+## Step 3
+
+Let's get to *practice!* The last step is to set up your environment to make **Access Warden** run the necessary transformations, so that the above `@RestrictedAccess` annotation is converted into so-called *checker code* (that analyzes the current call stack and environment and decides whether to allow the method call to pass or not). How exactly you're going to do this depends on whether you are *using Gradle* as your project build tool *or not*.
+
+
+
+
