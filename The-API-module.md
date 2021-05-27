@@ -1,1 +1,41 @@
-todo
+# Access Warden API
+
+### `me.darksidecode.accesswarden.api`
+
+This module contains two types of objects: high-level *annotations* (such as [**`@RestrictedAccess`**](https://github.com/MeGysssTaa/access-warden/wiki/RestrictedAccess)) and low-level *call stack and environment inspection facilities*.
+
+
+Typically you want to simply include the **API** module for the former part of it — just for it to be used internally by **Access Warden** code generation tools.
+
+
+The latter is used internally by other **Access Warden** modules and is used at runtime along with the generated code. However, in rare cases when you need something *really* specific to your application, you can use those low-level facilities as well. For example, these APIs allow you to easily retrieve the current call stack with all reflection and native frames filtered out:
+
+```java
+FilteredContext ctx;
+
+try {
+    int options = ContextResolution.Options.FILTER_REFLECTION_FRAMES |
+                  ContextResolution.Options.FILTER_NATIVE_FRAMES     ;
+
+    ctx = ContextResolution.resolve(ContextResolution.Options.);
+} catch (UnexpectedSetupException ex) {
+    // Current filtered call stack is too small, or something else is invalid.
+    // Print exception with ex.printStackTrace() or rethrow it for details.
+}
+```
+
+Then, for example, you can retrieve the most recent call frame where class name starts with `"java.lang"` as follows:
+
+```java
+StackTraceElement filteredFrame = ctx.mostRecentCall(
+        frame -> frame.getClassName().startsWith("java.lang"));
+
+if (filteredFrame != null) {
+    // Found.
+} else {
+    // No frames matching the given criteria (in lambda above) in the filtered call stack.
+}
+```
+
+There are other useful methods in the **API** module as well.
+
