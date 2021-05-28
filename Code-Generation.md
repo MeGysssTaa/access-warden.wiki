@@ -59,7 +59,7 @@ After transforming the output JAR (in case of the **[Demo module](https://github
     }
 ```
 
-Note that the annotation was kept because `preserveThisAnnotation` was explicitly set to `true` — it may just sometimes be useful to keep these annotations. In most cases, however, you'll want to be removing them (simply don't set this option to `true` then). You may notice a method call inserted at the beginning of our `test` method. This is the call to the *checker method* generated specifically for this class. 
+Note that the annotation was kept because `preserveThisAnnotation` was explicitly set to `true` — it may just sometimes be useful to keep these annotations. In most cases, however, you'll want to be removing them (simply don't set this option to `true` then). You may notice a method call inserted at the beginning of our `test` method. This is the call to the *checker method* generated *specifically for this `test` method*. 
 
 Now, here's the new class itself (the *checker class*) that **Access Warden** created in our application JAR (decompiled with Procyon):
 
