@@ -30,3 +30,93 @@ This is what the workflow of **[Access Warden Core](https://github.com/MeGysssTa
 # Optimizations
 
 **Access Warden** attempts to generate as minimal code as possible. For example, it will omit configuration builder methods with empty lists (keeping them `null` internally implies `Collections.emptyList()` already). Another example is `int` generation on stack: for a few smallest values, elementary instructions `iconst_0`, `iconst_1`, ..., `iconst_5` are used; for values in range [Byte.MIN_VALUE; Byte.MAX_VALUE] `bipush` is used; for values in range [Short.MIN_VALUE; Short.MAX_VALUE] `sipush` is used; finally, for all other values, `ldc` is used.
+
+
+# What the Generated Code Looks Like
+
+Consider the following code from the **[Demo module](https://github.com/MeGysssTaa/access-warden/wiki/The-Demo-module)**:
+
+```java
+    @RestrictedCall (
+            preserveThisAnnotation      = true,
+            prohibitReflectionTraces    = true,
+            prohibitNativeTraces        = true,
+            prohibitArbitraryInvocation = true,
+            permittedSources            = "me.darksidecode.accesswarden.demo.AccessWardenDemo#first"
+    )
+    private static void test(int x) {
+        System.out.println(">>> Successful test call, x=" + x);
+    }
+```
+
+After transforming the output JAR (in case of the **[Demo module](https://github.com/MeGysssTaa/access-warden/wiki/The-Demo-module)** we're currently looking at, that happens automatically after `./gradlew access-warden-demo:build`), this method will looks somewhat like this (decompiled with Procyon):
+
+```java
+    @RestrictedCall(preserveThisAnnotation = true, prohibitReflectionTraces = true, prohibitNativeTraces = true, prohibitArbitraryInvocation = true, permittedSources = { "me.darksidecode.accesswarden.demo.AccessWardenDemo#first" })
+    private static void test(final int x) {
+        __CheckerClass__.__check__334aaca99fc517c0__();
+        System.out.println(">>> Successful test call, x=" + x);
+    }
+```
+
+Note that the annotation was kept because `preserveThisAnnotation` was explicitly set to `true` — it may just sometimes be useful to keep these annotations. In most cases, however, you'll want to be removing them (simply don't set this option to `true` then). You may notice a method call inserted at the beginning of our `test` method. This is the call to the *checker method* generated specifically for this class. 
+
+Now, here's the new class itself (the *checker class*) that **Access Warden** created in our application JAR (decompiled with Procyon):
+
+```java
+package __access__warden__generated__;
+
+import java.util.Arrays;
+import me.darksidecode.accesswarden.api.FilteredContext;
+import me.darksidecode.accesswarden.api.UnexpectedSetupException;
+import me.darksidecode.accesswarden.api.ContextResolution;
+import java.util.Collections;
+import me.darksidecode.accesswarden.api.RestrictedCall;
+
+public final class __CheckerClass__
+{
+    private __CheckerClass__() {
+        super();
+    }
+    
+    public static /* synthetic */ void __check__334aaca99fc517c0__() {
+        try {
+            final RestrictedCall.Configuration conf = RestrictedCall.Configuration.newBuilder().prohibitReflectionTraces(true).prohibitNativeTraces(true).prohibitArbitraryInvocation(true).permittedSources(Collections.singletonList("me.darksidecode.accesswarden.demo.AccessWardenDemo#first")).build();
+            final FilteredContext ctx = ContextResolution.resolve(conf.contextResolutionOptions());
+            if (ctx.filteredCallStack().size() <= 1) {
+                throw new UnexpectedSetupException("filtered call stack is unexpectedly small");
+            }
+            ctx.filteredCallStack().remove(0);
+            ContextResolution.ensureCallPermitted(ctx, conf);
+        }
+        catch (UnexpectedSetupException ex) {
+            throw new SecurityException("unexpected setup: " + ex.getMessage());
+        }
+    }
+    
+    public static /* synthetic */ void __check__3ee730bef7c9dfb0__() {
+        try {
+            final RestrictedCall.Configuration conf = RestrictedCall.Configuration.newBuilder().prohibitedSources(Arrays.asList("me.darksidecode.accesswarden.demo.AccessWardenDemo#prohibitTest*", "me.darksidecode.accesswarden.demo.AccessWardenDemo#otherProhibitedTest")).build();
+            final FilteredContext ctx = ContextResolution.resolve(conf.contextResolutionOptions());
+            if (ctx.filteredCallStack().size() <= 1) {
+                throw new UnexpectedSetupException("filtered call stack is unexpectedly small");
+            }
+            ctx.filteredCallStack().remove(0);
+            ContextResolution.ensureCallPermitted(ctx, conf);
+        }
+        catch (UnexpectedSetupException ex) {
+            throw new SecurityException("unexpected setup: " + ex.getMessage());
+        }
+    }
+}
+```
+
+This class contains *checker methods* for *all* methods that we *annotated* with [**`@RestrictedAccess`**](https://github.com/MeGysssTaa/access-warden/wiki/RestrictedAccess) (in our Demo application, there are *two* such methods — hence the *two **checker methods***). These methods make use of the low-level **[API module](https://github.com/MeGysssTaa/access-warden/wiki/The-API-module)** to inspect the current call stack and environment at runtime and decide whether the current invocation should be *allowed (passed)*, or *prohibited*, according to the configuration we provided for this particular method in `@RestrictedAccess` parameters.
+
+
+# Obfuscation
+
+**Access Warden** can work fine with [**obfuscated** applications](https://en.wikipedia.org/wiki/Obfuscation_(software)). To avoid messing with class names transformations and make everything as easy as possible, it is recommended that you apply **Access Warden** *after* you obfuscate your program. Since **Access Warden** itself generates random, meaningless names, it will *not* make your code any more vulnerable or disclose any private information.
+
+However, if for some reason you have to use **Access Warden** *before* obfuscating your application executable, make sure that your obfuscation software can handle *class and method renaming in Strings*, or set it up the way it is capable of doing so. If you don't ensure that, **Access Warden** will be unable to inspect the call stacks properly at runtime, since classes that it was configured to work with, say, `"com.mycompany.MyApp"` turn into `"a.b.c"` at runtime (which means that **Access Warden** will check strack traces for classes that *no longer exist* because *they were renamed* by the obfuscator).
+
